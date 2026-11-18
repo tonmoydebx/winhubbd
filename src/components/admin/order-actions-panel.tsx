@@ -7,6 +7,7 @@ import {
 } from "@/lib/admin/actions";
 import { PAYMENT_METHOD_LABELS } from "@/lib/payments/methods";
 import { formatBdt } from "@/lib/utils";
+import type { PaymentMethod } from "@prisma/client";
 
 type Step = {
   status: string;
@@ -32,7 +33,7 @@ export function OrderActionsPanel({
   canRefund: boolean;
   pendingPayment?: {
     id: string;
-    method: string;
+    method: PaymentMethod;
     amountBdt: number;
     senderNumber?: string | null;
     transactionId?: string | null;
@@ -40,7 +41,7 @@ export function OrderActionsPanel({
   } | null;
   confirmablePayment?: {
     id: string;
-    method: string;
+    method: PaymentMethod;
   } | null;
 }) {
   const isTerminal = ["COMPLETED", "CANCELLED", "REFUNDED", "FAILED"].includes(
