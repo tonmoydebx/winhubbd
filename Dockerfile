@@ -16,6 +16,7 @@ FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+# Platforms often override PORT (some probe :80). Default stays 3000 for compose.
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
