@@ -4,8 +4,11 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = (process.env.ADMIN_EMAIL ?? "admin@winhubbd.com").toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? "ChangeMeAdmin123!";
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD?.trim();
+  if (!email || !password) {
+    throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD in .env");
+  }
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) {

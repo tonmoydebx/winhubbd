@@ -21,8 +21,13 @@ const packages: Array<{
 ];
 
 async function main() {
-  const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@winhubbd.com").toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD ?? "ChangeMeAdmin123!";
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD?.trim();
+  if (!adminEmail || !adminPassword || adminPassword.length < 10) {
+    throw new Error(
+      "Set ADMIN_EMAIL and ADMIN_PASSWORD (min 10 chars) in .env before seeding.",
+    );
+  }
   const passwordHash = await bcrypt.hash(adminPassword, 12);
 
   await prisma.user.upsert({
@@ -30,23 +35,9 @@ async function main() {
     update: { role: Role.ADMIN, passwordHash, isActive: true },
     create: {
       email: adminEmail,
-      name: "WinHub BD Admin",
+      name: "Shop Admin",
       role: Role.ADMIN,
       passwordHash,
-      phone: "+8801700000000",
-    },
-  });
-
-  const demoCustomerHash = await bcrypt.hash("Customer123!", 12);
-  await prisma.user.upsert({
-    where: { email: "customer@WinHub BD.shop" },
-    update: {},
-    create: {
-      email: "customer@WinHub BD.shop",
-      name: "Demo Customer",
-      role: Role.CUSTOMER,
-      passwordHash: demoCustomerHash,
-      phone: "+8801711111111",
     },
   });
 
@@ -341,8 +332,7 @@ Delivery starts after payment verification. Provide the account details needed a
   }
 
   console.log("Seed complete.");
-  console.log(`Admin: ${adminEmail} / ${adminPassword}`);
-  console.log("Customer: customer@WinHub BD.shop / Customer123!");
+  console.log(`Admin ready: ${adminEmail}`);
 }
 
 main()

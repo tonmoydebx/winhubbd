@@ -1,19 +1,18 @@
-# WinHub BD (winhubbd.com) — Bangladesh Game Coin Top-Up
+# WinHub BD — Game Coin Top-Up Shop
 
-Production-oriented ecommerce for [winhubbd.com](https://winhubbd.com): game coin and digital top-up services in Bangladesh (BDT), with eFootball Coins as the flagship catalog.
+Next.js ecommerce shop for Bangladesh (BDT): catalog, cart, checkout, manual payment verify, and admin panel.
 
 ## Stack
 
-- Next.js 16 (App Router) + TypeScript + Tailwind CSS
-- Prisma ORM + PostgreSQL
-- Auth.js (NextAuth v5) with role-based access (`CUSTOMER`, `SUPPORT`, `ADMIN`)
-- Manual bKash/Nagad/Bank payment verification (working)
-- SSLCommerz + bKash API integration points (documented stubs until merchant credentials exist)
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Prisma + PostgreSQL
+- Auth.js (credentials) with roles (`CUSTOMER`, `SUPPORT`, `ADMIN`)
+- Manual payment verification + optional gateway env hooks
 
-## Quick start
+## Local setup
 
-1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (needed for PostgreSQL).
-2. Copy env and start Postgres:
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) (PostgreSQL).
+2. Copy env and start:
 
 ```bash
 copy .env.example .env
@@ -25,103 +24,48 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Seeded accounts
+Admin panel: `/mainadmin_panel`
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@winhubbd.com` | `ChangeMeAdmin123!` |
-| Customer | `customer@winhubbd.com` | `Customer123!` |
-
-Admin URL: `/mainadmin_panel` (old `/admin` redirects here).
-
-Coupon seed: `WELCOME50` (৳50 off orders ≥ ৳500).
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` **before** `npm run db:setup`. Those values create the first admin. Never commit `.env`.
 
 ## Environment
 
-Copy `.env.example` to `.env`.
-
-Required:
+Copy `.env.example` → `.env` and fill required values:
 
 - `DATABASE_URL`
-- `AUTH_SECRET`
+- `AUTH_SECRET` (long random string)
 - `AUTH_URL` / `NEXT_PUBLIC_SITE_URL`
-- `ADMIN_EMAIL` / `ADMIN_PASSWORD` (seed only)
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` (used only when seeding)
 
-Optional payment gateways (leave empty until issued by the provider):
+Optional gateway keys stay empty until your provider issues them. Do not put real secrets in the repo.
 
-- `SSLCOMMERZ_STORE_ID`, `SSLCOMMERZ_STORE_PASSWORD`
-- `BKASH_APP_KEY`, `BKASH_APP_SECRET`, `BKASH_USERNAME`, `BKASH_PASSWORD`
-
-Gateway checkout is never faked as successful when credentials are missing.
-
-## How PostgreSQL works on a VPS
-
-On the VPS, Docker runs two services:
-
-1. **postgres** — stores users, orders, payments, products, settings
-2. **web** — Next.js shop (`npm start`), connected with `DATABASE_URL`
-
-Flow: visitor → Nginx/HTTPS → `web:3000` → Prisma → `postgres:5432`
-
-### VPS deploy (Ubuntu)
+## VPS (Docker)
 
 ```bash
-# 1) Install Docker
 sudo apt update && sudo apt install -y docker.io docker-compose-v2 git
 sudo usermod -aG docker $USER   # log out/in after this
 
-# 2) Clone project
-git clone YOUR_REPO_URL winhubbd
-cd winhubbd
-
-# 3) Production env
+git clone YOUR_REPO_URL app
+cd app
 cp .env.example .env
-nano .env
-# set strong AUTH_SECRET, ADMIN_PASSWORD, POSTGRES_PASSWORD
-# AUTH_URL=https://yourdomain.com
-# NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-# RUN_DB_SEED=true   # first boot only
+nano .env   # strong secrets + your domain URLs; RUN_DB_SEED=true first boot only
 
-# 4) Build and start app + database
 docker compose up -d --build
-
-# 5) After first successful boot, set RUN_DB_SEED=false and recreate web:
-# nano .env  → RUN_DB_SEED=false
-docker compose up -d web
+# then set RUN_DB_SEED=false and: docker compose up -d web
 ```
 
-Point your domain DNS A record to the VPS IP, then put Nginx in front of port 3000 with HTTPS (Certbot).
-
-Useful commands:
+Point DNS to the VPS, then Nginx + HTTPS (Certbot) in front of port `3000`.
 
 ```bash
 docker compose ps
 docker compose logs -f web
-docker compose logs -f postgres
 docker compose down
 ```
 
-Admin settings (WhatsApp / bKash / Nagad) are stored **in PostgreSQL**, not in `.env`.
+Store WhatsApp / bKash / Nagad numbers in **admin settings** (database), not in git.
 
-## Notes
+## Security notes
 
-- Reviews are only shown when verified + admin-approved (none are fabricated in seed data).
-- Official Konami/Coda store remains a separate channel.
-
-## Key routes
-
-- `/` — homepage
-- `/efootball` — flagship product purchase page
-- `/efootball/price` — price table SEO landing
-- Legacy `/efootball-coins-*` URLs permanently redirect to the paths above
-- `/checkout`, `/cart`, `/track-order`, `/account`
-- `/mainadmin_panel` — admin dashboard
-
-## Security
-
-- Zod validation on APIs
-- Password hashing with bcrypt
-- Admin route protection via `src/proxy.ts`
-- Rate limiting on checkout/auth/support endpoints
-- Audit logging for order/payment/admin events
-- Secrets only in server environment variables
+- Keep `.env` on the server only (already gitignored)
+- Change all default/example passwords before production
+- Admin routes are protected; APIs use validation + rate limits

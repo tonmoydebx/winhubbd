@@ -4,8 +4,13 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = (process.env.ADMIN_EMAIL ?? "admin@winhubbd.com").toLowerCase();
-  const password = process.env.ADMIN_PASSWORD ?? "ChangeMeAdmin123!";
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD?.trim();
+  if (!email || !password || password.length < 10) {
+    throw new Error(
+      "Set ADMIN_EMAIL and ADMIN_PASSWORD (min 10 chars) in .env",
+    );
+  }
   const passwordHash = await bcrypt.hash(password, 12);
 
   const user = await prisma.user.upsert({
@@ -14,14 +19,13 @@ async function main() {
       role: Role.ADMIN,
       passwordHash,
       isActive: true,
-      name: "WinHub BD Admin",
+      name: "Shop Admin",
     },
     create: {
       email,
-      name: "WinHub BD Admin",
+      name: "Shop Admin",
       role: Role.ADMIN,
       passwordHash,
-      phone: "+8801700000000",
       isActive: true,
     },
   });
@@ -31,9 +35,6 @@ async function main() {
     role: user.role,
     isActive: user.isActive,
   });
-
-  const match = await bcrypt.compare(password, user.passwordHash!);
-  console.log("passwordMatch", match);
 }
 
 main()

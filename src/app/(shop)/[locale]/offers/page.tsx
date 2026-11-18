@@ -80,8 +80,7 @@ export default async function OffersPage({ params }: PageProps) {
         ))}
       </div>
       <p className="mt-6 text-sm text-[var(--text-secondary)]">
-        Coupon tip: try <code className="text-[var(--accent)]">WELCOME50</code>{" "}
-        on eligible orders during checkout.
+        Have a coupon? Apply it at checkout.
       </p>
     </div>
   );
