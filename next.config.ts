@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Slim production image for Docker (copies .next/standalone).
+  output: "standalone",
   // Ecommerce pages rely on request-time auth, cart, and admin data.
   cacheComponents: false,
   // Allow phone / LAN testing — without this, React clicks die on http://192.168.x.x:3000
