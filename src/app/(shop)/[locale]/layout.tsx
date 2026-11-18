@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getStoreNav } from "@/lib/navigation";
-import { isLocale, LOCALES } from "@/lib/i18n/config";
+import { isLocale } from "@/lib/i18n/config";
 import { getSettings } from "@/lib/settings";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { CartDrawer } from "@/components/cart/cart-drawer";
@@ -12,9 +12,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
-}
+// Shop pages need request-time DB/auth — do not prerender against DB during Docker build.
+export const dynamic = "force-dynamic";
 
 export default async function LocaleLayout({
   children,

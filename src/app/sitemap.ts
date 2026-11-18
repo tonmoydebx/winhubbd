@@ -5,17 +5,34 @@ import { localizePath } from "@/lib/i18n/path";
 import { EFOOTBALL_BUY_PATH, EFOOTBALL_PRICE_PATH } from "@/lib/shop/routes";
 import { siteUrl } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
+type SitemapEntity = { slug: string; updatedAt: Date };
+
+async function loadDynamicEntries(): Promise<{
+  products: SitemapEntity[];
+  posts: SitemapEntity[];
+}> {
+  try {
+    const [products, posts] = await Promise.all([
+      prisma.product.findMany({
+        where: { status: "ACTIVE" },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.blogPost.findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, updatedAt: true },
+      }),
+    ]);
+    return { products, posts };
+  } catch {
+    // Build/deploy images often have no reachable DB — keep static routes only.
+    return { products: [], posts: [] };
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, posts] = await Promise.all([
-    prisma.product.findMany({
-      where: { status: "ACTIVE" },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.blogPost.findMany({
-      where: { status: "PUBLISHED" },
-      select: { slug: true, updatedAt: true },
-    }),
-  ]);
+  const { products, posts } = await loadDynamicEntries();
 
   const staticRoutes = [
     "",
