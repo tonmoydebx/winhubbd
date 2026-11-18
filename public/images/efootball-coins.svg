@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#101114"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#grid)" opacity="0.35"/>
+  <circle cx="980" cy="120" r="220" fill="#B9F45B" opacity="0.08"/>
+  <circle cx="180" cy="520" r="180" fill="#B9F45B" opacity="0.05"/>
+  <rect x="120" y="140" width="960" height="350" rx="24" fill="#191B20" stroke="#292C32"/>
+  <circle cx="320" cy="315" r="96" fill="#101114" stroke="#B9F45B" stroke-width="4"/>
+  <circle cx="320" cy="315" r="62" fill="#B9F45B" opacity="0.15" stroke="#B9F45B" stroke-width="2"/>
+  <text x="320" y="325" text-anchor="middle" fill="#B9F45B" font-family="Arial, sans-serif" font-size="42" font-weight="700">COIN</text>
+  <text x="470" y="270" fill="#F5F5F5" font-family="Arial, sans-serif" font-size="48" font-weight="700">eFootball Coins</text>
+  <text x="470" y="330" fill="#9699A2" font-family="Arial, sans-serif" font-size="24">Bangladesh · Transparent BDT pricing</text>
+  <text x="470" y="390" fill="#B9F45B" font-family="Arial, sans-serif" font-size="22" font-weight="600">Authorized digital fulfillment</text>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#292C32" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>

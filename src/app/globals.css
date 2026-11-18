@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #f3f4f6;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #eceff3;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-hover: #ea580c;
+  --navy: #1f2937;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --danger: #c23b3b;
+  --success: #1f7a4d;
+  --warning: #b7791f;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-soft: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px rgba(17, 24, 39, 0.06);
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f3f4f6;
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, white);
+  color: var(--navy);
+}
+
+.surface {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-quiet {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.section-title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.section-copy {
+  margin-top: 0.55rem;
+  max-width: 34rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.container-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-shell {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-shell {
+    max-width: 74rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.admin-shell {
+  background:
+    radial-gradient(ellipse 80% 50% at 100% -10%, rgba(26, 95, 74, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(27, 42, 74, 0.06), transparent 50%),
+    linear-gradient(180deg, #e8edf3 0%, #eef1f5 45%, #f3f5f8 100%);
+  color: var(--text-primary);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-color: var(--border);
+  box-shadow: 1px 0 0 rgba(27, 42, 74, 0.04);
+}
+
+.admin-main {
+  background: transparent;
+}
+
+.admin-topbar {
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.admin-main .surface,
+.admin-shell input[type="file"] {
+  font-size: 12px;
+}
+
+details.group > summary {
+  list-style: none;
+}
+
+details.group > summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.site-nav-link:hover {
+  color: var(--navy);
+  background: var(--bg-elevated);
+}
+
+.site-nav-link-active {
+  color: var(--navy);
+}
+
+.site-nav-link-active::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.15rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+details summary {
+  list-style: none;
+}
+
+input[type="file"] {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* —— eFootball coin art (Coin tag packages) —— */
+.ef-coin-stage {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 38%, rgba(245, 197, 24, 0.24), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(13, 92, 77, 0.28), transparent 55%),
+    linear-gradient(160deg, #0b1220 0%, #121a2b 45%, #0a101c 100%);
+}
+
+.ef-coin-stage-plain {
+  background:
+    radial-gradient(ellipse 55% 45% at 55% 40%, rgba(245, 197, 24, 0.2), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 50% 100%, rgba(13, 92, 77, 0.18), transparent 58%),
+    transparent;
+}
+
+.ef-coin-glow {
+  background: radial-gradient(circle, rgba(255, 214, 64, 0.34), transparent 70%);
+  filter: blur(14px);
+  animation: ef-coin-pulse 3s ease-in-out infinite;
+}
+
+.ef-coin {
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.48));
+  will-change: transform;
+}
+
+.ef-coin-back {
+  animation: ef-coin-float-back 3.2s ease-in-out infinite;
+}
+
+.ef-coin-left {
+  animation: ef-coin-float-left 3.2s ease-in-out infinite;
+}
+
+.ef-coin-right {
+  animation: ef-coin-float-right 3.2s ease-in-out infinite;
+}
+
+.ef-coin-shine {
+  opacity: 0.25;
+  animation: ef-coin-shine 2.4s ease-in-out infinite;
+}
+
+@keyframes ef-coin-float-back {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-8deg) translateY(-7px);
+  }
+}
+
+@keyframes ef-coin-float-left {
+  0%,
+  100% {
+    transform: rotate(11deg) translateY(0);
+  }
+  50% {
+    transform: rotate(11deg) translateY(-5px);
+  }
+}
+
+@keyframes ef-coin-float-right {
+  0%,
+  100% {
+    transform: rotate(-13deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-13deg) translateY(-8px);
+  }
+}
+
+@keyframes ef-coin-shine {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.58;
+  }
+}
+
+@keyframes ef-coin-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-coin,
+  .ef-coin-shine,
+  .ef-coin-glow {
+    animation: none !important;
+  }
+}
+
+/* Home hero */
+.home-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 15%, transparent 78%);
+}
+
+.home-hero-copy {
+  animation: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-hero-cta {
+  animation: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.home-hero-visual {
+  animation: home-panel 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.home-hero-panel {
+  transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+  transform-style: preserve-3d;
+}
+
+@media (max-width: 1023px) {
+  .home-hero-panel {
+    transform: none;
+  }
+}
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes home-panel {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-copy,
+  .home-hero-cta,
+  .home-hero-visual,
+  .home-hero-panel {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Account page */
+.account-band-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 80% 75% at 30% 40%, #000 10%, transparent 78%);
+}
+
+.account-band-copy {
+  animation: home-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.account-section {
+  animation: home-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.account-section:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.account-section:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.account-section:nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-band-copy,
+  .account-section {
+    animation: none !important;
+  }
+}
